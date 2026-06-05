@@ -32,7 +32,7 @@
   body { font-family: 'Pretendard', -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; }
   header {
     background: var(--surface); border-bottom: 1px solid var(--border);
-    padding: 0 24px; height: 56px;
+    padding: 0 24px; height: 64px;
     display: flex; align-items: center; justify-content: space-between;
     position: sticky; top: 0; z-index: 30;
   }
@@ -40,30 +40,22 @@
   .logo svg { color: var(--accent); }
   .header-right { display: flex; align-items: center; gap: 10px; }
   
-  /* 입력창 스타일 */
-  .inputs-wrap { display: flex; align-items: center; gap: 8px; }
-  .name-wrap {
-    display: flex; align-items: center; gap: 8px;
+  /* 세 개로 분리된 입력창 스타일 */
+  .inputs-wrap { display: flex; align-items: center; gap: 6px; }
+  .input-box {
+    display: flex; align-items: center; gap: 6px;
     background: var(--surface2); border: 1px solid var(--border);
-    border-radius: var(--radius-sm); padding: 0 12px; height: 34px;
+    border-radius: var(--radius-sm); padding: 0 10px; height: 36px;
   }
-  .name-wrap label { font-size: 12px; color: var(--text2); white-space: nowrap; }
-  .name-wrap input {
+  .input-box label { font-size: 11px; font-weight: 600; color: var(--text2); white-space: nowrap; }
+  .input-box input {
     border: none; background: transparent;
-    font-size: 14px; font-weight: 500; color: var(--text);
-    width: 90px; outline: none; font-family: inherit;
+    font-size: 13px; font-weight: 500; color: var(--text);
+    outline: none; font-family: inherit;
   }
-  .note-wrap {
-    display: flex; align-items: center; gap: 8px;
-    background: var(--surface2); border: 1px solid var(--border);
-    border-radius: var(--radius-sm); padding: 0 12px; height: 34px;
-  }
-  .note-wrap label { font-size: 12px; color: var(--text2); white-space: nowrap; }
-  .note-wrap input {
-    border: none; background: transparent;
-    font-size: 14px; font-weight: 500; color: var(--text);
-    width: 140px; outline: none; font-family: inherit;
-  }
+  #user-name { width: 70px; }
+  #user-title { width: 130px; }
+  #user-note { width: 140px; }
 
   .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
   .status-dot.offline { background: #ef4444; }
@@ -124,18 +116,16 @@
   .cal-day:hover { background: var(--surface2); color: var(--text); }
   .cal-day.today { color: var(--accent); font-weight: 600; }
   .cal-day.selected { background: var(--accent); color: #fff !important; font-weight: 600; }
-  .cal-day.other-month { color: var(--text3); }
-  .cal-day.empty { cursor: default; }
 
-  /* table - 시간 표시 상단 고정 */
+  /* table - 상단 고정 및 셀 높이 최적화 */
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-  .table-wrap { overflow-x: auto; max-height: 70vh; }
-  table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  .table-wrap { overflow-x: auto; max-height: 720px; }
+  table { width: 100%; border-collapse: collapse; min-width: 600px; }
   
   thead { position: sticky; top: 0; z-index: 10; }
   thead th {
     font-size: 11px; font-weight: 500; color: var(--text2);
-    padding: 10px 4px; background: var(--surface2);
+    padding: 12px 4px; background: var(--surface2);
     border-bottom: 1px solid var(--border); text-align: center;
     white-space: nowrap;
   }
@@ -147,28 +137,36 @@
   
   tbody td {
     border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
-    padding: 0; height: 44px;
+    padding: 0; height: 52px;
   }
   tbody td.hour-mark { border-left: 1px solid var(--border); }
   tbody td.room-cell {
-    padding: 0 16px; font-weight: 500; font-size: 13px;
+    padding: 0 16px; font-weight: 600; font-size: 13px;
     background: var(--surface); position: sticky; left: 0; z-index: 2;
     border-right: 1px solid var(--border); white-space: nowrap;
   }
   tbody tr:last-child td { border-bottom: none; }
   
+  /* 회의칸 내부 텍스트 배치 구조 */
   .slot {
     width: 100%; height: 100%;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 12px; cursor: pointer; transition: background 0.1s; font-weight: 500;
-    user-select: none; position: relative;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    cursor: pointer; transition: background 0.1s;
+    user-select: none; position: relative; gap: 1px; padding: 2px 4px; text-align: center;
   }
+  .slot .slot-title { font-size: 12px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .slot .slot-name { font-size: 10px; opacity: 0.7; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  
   .slot.free { color: transparent; }
   .slot.free:hover { background: var(--surface2); }
   .slot.selecting { background: var(--selecting-bg) !important; color: #2e7d32; border-top: 2px solid var(--selecting-border); border-bottom: 2px solid var(--selecting-border); }
+  
   .slot.mine { background: var(--mine-bg); color: var(--mine-text); border-left: 3px solid var(--mine-border); }
   .slot.mine:hover { opacity: 0.8; }
-  .slot.others { background: var(--other-bg); color: var(--other-text); border-left: 3px solid var(--other-border); font-style: italic; }
+  .slot.mine .slot-name { color: #2563eb; }
+  
+  .slot.others { background: var(--other-bg); color: var(--other-text); border-left: 3px solid var(--other-border); }
+  .slot.others .slot-name { color: #8c2650; }
 
   /* selection hint bar */
   .sel-bar {
@@ -225,9 +223,10 @@
 
   .date-nav-wrap { position: relative; }
 
-  @media (max-width: 720px) {
-    header { padding: 0 12px; height: auto; py: 8px; flex-direction: column; gap: 8px; align-items: flex-start; }
+  @media (max-width: 820px) {
+    header { padding: 12px 12px; height: auto; flex-direction: column; gap: 10px; align-items: flex-start; }
     .header-right { width: 100%; justify-content: space-between; }
+    .inputs-wrap { flex-wrap: wrap; }
     .main { padding: 12px; }
     .legend { display: none; }
   }
@@ -243,13 +242,17 @@
   <div class="header-right">
     <span class="status-dot" id="conn-dot" title="연결 상태"></span>
     <div class="inputs-wrap">
-      <div class="name-wrap">
-        <label for="user-name">이름</label>
-        <input type="text" id="user-name" placeholder="입력하세요" maxlength="8" autocomplete="off">
+      <div class="input-box">
+        <label for="user-name">예약자</label>
+        <input type="text" id="user-name" placeholder="이름 입력" maxlength="8" autocomplete="off">
       </div>
-      <div class="note-wrap">
-        <label for="user-note">용도/메모</label>
-        <input type="text" id="user-note" placeholder="예: 팀 미팅 (선택)" maxlength="20" autocomplete="off">
+      <div class="input-box">
+        <label for="user-title">회의 제목</label>
+        <input type="text" id="user-title" placeholder="회의명 입력" maxlength="20" autocomplete="off">
+      </div>
+      <div class="input-box">
+        <label for="user-note">메모</label>
+        <input type="text" id="user-note" placeholder="상세 메모 (선택)" maxlength="30" autocomplete="off">
       </div>
     </div>
   </div>
@@ -354,7 +357,7 @@ function subscribeToDate() {
   unsubscribe = window._fbOnValue(dbRef, snap => { reservations = snap.val() || {}; render(); });
 }
 
-function lsKey() { return 'rooms2_' + dateKey(currentDate); }
+function lsKey() { return 'rooms3_' + dateKey(currentDate); }
 function lsLoad() { try { return JSON.parse(localStorage.getItem(lsKey()) || '{}'); } catch { return {}; } }
 function lsSave() { localStorage.setItem(lsKey(), JSON.stringify(reservations)); }
 
@@ -402,17 +405,26 @@ function render() {
       div.dataset.slot = slot;
 
       if (booking) {
-        // 커서 올렸을 때 메모를 보여주는 툴팁 기능 (HTML 기본 title 활용)
-        const tooltipText = `${booking.name}${booking.note ? ' [' + booking.note + ']' : ''}`;
-        div.title = tooltipText;
+        // 커서 올렸을 때 메모를 보여주는 툴팁 기능 (메모가 없으면 기본 정보 노출)
+        div.title = booking.note ? `[메모] ${booking.note}` : `예약자: ${booking.name}`;
+
+        // 메인: 회의 제목 (과거 데이터 호환을 위해 title이 없으면 예약자명 노출)
+        const titleSpan = document.createElement('span');
+        titleSpan.className = 'slot-title';
+        titleSpan.textContent = booking.title || booking.name || '회의 예약';
+        div.appendChild(titleSpan);
+
+        // 서브: 예약자 이름
+        const nameSpan = document.createElement('span');
+        nameSpan.className = 'slot-name';
+        nameSpan.textContent = booking.name || '';
+        div.appendChild(nameSpan);
 
         if (me && booking.name === me) {
           div.classList.add('mine');
-          div.textContent = booking.name;
           div.onclick = () => openCancel(room, slot, booking);
         } else {
           div.classList.add('others');
-          div.textContent = booking.name;
         }
       } else {
         div.classList.add('free');
@@ -444,10 +456,9 @@ function render() {
   if (selRoom && selSlots.length > 0) {
     bar.classList.add('visible');
     const first = selSlots[0], last = selSlots[selSlots.length-1];
-    const currentNote = document.getElementById('user-note').value.trim();
-    const noteHint = currentNote ? ` · [${currentNote}]` : '';
+    const currentTitle = document.getElementById('user-title').value.trim() || '새 회의';
     document.getElementById('sel-bar-text').textContent =
-      `${selRoom} · ${first} ~ ${slotEndLabel(last)} (${selSlots.length * 30}분)${noteHint}`;
+      `${selRoom} · ${first} ~ ${slotEndLabel(last)} (${selSlots.length * 30}분) - 「${currentTitle}」`;
   } else {
     bar.classList.remove('visible');
   }
@@ -480,8 +491,11 @@ window.clearSelection = () => { selRoom = null; selSlots = []; render(); };
 
 window.confirmSelection = () => {
   const me = document.getElementById('user-name').value.trim();
-  if (!me) { toast('먼저 이름을 입력해 주세요.', 'err'); document.getElementById('user-name').focus(); return; }
+  const title = document.getElementById('user-title').value.trim();
+  if (!me) { toast('먼저 예약자 이름을 입력해 주세요.', 'err'); document.getElementById('user-name').focus(); return; }
+  if (!title) { toast('회의 제목을 입력해 주세요.', 'err'); document.getElementById('user-title').focus(); return; }
   if (!selRoom || selSlots.length === 0) return;
+  
   const first = selSlots[0], last = selSlots[selSlots.length-1];
   const room = selRoom, slots = [...selSlots];
   const note = document.getElementById('user-note').value.trim();
@@ -489,20 +503,26 @@ window.confirmSelection = () => {
   const m = document.getElementById('modal');
   m.innerHTML = `
     <h3>예약 확인</h3>
-    <div class="sub">${room}<br>${fmtDate(currentDate)}<br>${first} ~ ${slotEndLabel(last)} (${slots.length * 30}분)<br>${note ? '용도: ' + note : ''}</div>
+    <div class="sub">
+      <strong>위치:</strong> ${room}<br>
+      <strong>일시:</strong> ${fmtDate(currentDate)} ${first} ~ ${slotEndLabel(last)} (${slots.length * 30}분)<br>
+      <strong>회의명:</strong> ${title}<br>
+      <strong>예약자:</strong> ${me}<br>
+      ${note ? '<strong>메모:</strong> ' + note : ''}
+    </div>
     <div class="modal-btns">
       <button class="btn" onclick="closeModal()">취소</button>
       <button class="btn primary" onclick="doBook()">확인</button>
     </div>`;
-  window._pendingBook = { room, slots, note };
+  window._pendingBook = { room, slots, title, note };
   document.getElementById('overlay').classList.add('open');
 };
 
 window.doBook = async () => {
   const me = document.getElementById('user-name').value.trim();
-  const { room, slots, note } = window._pendingBook;
+  const { room, slots, title, note } = window._pendingBook;
   closeModal();
-  const entry = { name: me, note, ts: Date.now() };
+  const entry = { name: me, title: title, note: note, ts: Date.now() };
   if (db) {
     try {
       for (const slot of slots) {
@@ -516,7 +536,8 @@ window.doBook = async () => {
     toast(`예약 완료! (로컬 저장)`, 'ok');
   }
   selRoom = null; selSlots = [];
-  document.getElementById('user-note').value = ''; // 예약 완료 후 메모창 비우기
+  document.getElementById('user-title').value = ''; 
+  document.getElementById('user-note').value = ''; 
 };
 
 function openCancel(room, slot, booking) {
@@ -524,7 +545,11 @@ function openCancel(room, slot, booking) {
   const m = document.getElementById('modal');
   m.innerHTML = `
     <h3>예약 취소</h3>
-    <div class="sub">${room}<br>${fmtDate(currentDate)} · ${slot} ~ ${slotEndLabel(slot)}${booking.note ? '<br>용도: '+booking.note : ''}</div>
+    <div class="sub">
+      ${room}<br>${fmtDate(currentDate)} · ${slot} ~ ${slotEndLabel(slot)}<br>
+      <strong>회의명:</strong> ${booking.title || booking.name}<br>
+      <strong>예약자:</strong> ${booking.name}
+    </div>
     <div class="modal-btns">
       <button class="btn" onclick="closeModal()">닫기</button>
       <button class="btn danger" onclick="doCancel()">취소하기</button>
@@ -571,7 +596,7 @@ window.toggleCal = () => {
   if (p.classList.contains('open')) { p.classList.remove('open'); return; }
   calViewDate = new Date(currentDate);
   renderCal();
-  p.add('open');
+  p.classList.add('open');
 };
 document.addEventListener('click', e => {
   const p = document.getElementById('cal-popup');
@@ -611,6 +636,7 @@ function renderCal() {
 }
 
 document.getElementById('user-name').addEventListener('input', render);
+document.getElementById('user-title').addEventListener('input', render);
 document.getElementById('user-note').addEventListener('input', render);
 await initFirebase();
 if (!db) { reservations = lsLoad(); render(); }
