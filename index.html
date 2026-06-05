@@ -34,11 +34,14 @@
     background: var(--surface); border-bottom: 1px solid var(--border);
     padding: 0 24px; height: 56px;
     display: flex; align-items: center; justify-content: space-between;
-    position: sticky; top: 0; z-index: 20;
+    position: sticky; top: 0; z-index: 30;
   }
   .logo { font-size: 16px; font-weight: 600; color: var(--text); display: flex; align-items: center; gap: 8px; }
   .logo svg { color: var(--accent); }
   .header-right { display: flex; align-items: center; gap: 10px; }
+  
+  /* 입력창 스타일 */
+  .inputs-wrap { display: flex; align-items: center; gap: 8px; }
   .name-wrap {
     display: flex; align-items: center; gap: 8px;
     background: var(--surface2); border: 1px solid var(--border);
@@ -50,6 +53,18 @@
     font-size: 14px; font-weight: 500; color: var(--text);
     width: 90px; outline: none; font-family: inherit;
   }
+  .note-wrap {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--surface2); border: 1px solid var(--border);
+    border-radius: var(--radius-sm); padding: 0 12px; height: 34px;
+  }
+  .note-wrap label { font-size: 12px; color: var(--text2); white-space: nowrap; }
+  .note-wrap input {
+    border: none; background: transparent;
+    font-size: 14px; font-weight: 500; color: var(--text);
+    width: 140px; outline: none; font-family: inherit;
+  }
+
   .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
   .status-dot.offline { background: #ef4444; }
   .main { padding: 24px; max-width: 1100px; margin: 0 auto; }
@@ -112,45 +127,48 @@
   .cal-day.other-month { color: var(--text3); }
   .cal-day.empty { cursor: default; }
 
-  /* table */
+  /* table - 시간 표시 상단 고정 */
   .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-  .table-wrap { overflow-x: auto; }
+  .table-wrap { overflow-x: auto; max-height: 70vh; }
   table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  
+  thead { position: sticky; top: 0; z-index: 10; }
   thead th {
     font-size: 11px; font-weight: 500; color: var(--text2);
-    padding: 8px 4px; background: var(--surface2);
+    padding: 10px 4px; background: var(--surface2);
     border-bottom: 1px solid var(--border); text-align: center;
-    white-space: nowrap; position: sticky; top: 56px;
+    white-space: nowrap;
   }
   thead th.room-th {
-    text-align: left; padding-left: 16px; min-width: 100px;
-    position: sticky; left: 0; top: 56px; z-index: 3; background: var(--surface2);
+    text-align: left; padding-left: 16px; min-width: 120px;
+    position: sticky; left: 0; z-index: 11; background: var(--surface2);
   }
-  /* hour marker columns slightly bolder */
   thead th.hour-mark { border-left: 1px solid var(--border); }
+  
   tbody td {
     border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
-    padding: 0; height: 36px;
+    padding: 0; height: 44px;
   }
   tbody td.hour-mark { border-left: 1px solid var(--border); }
   tbody td.room-cell {
     padding: 0 16px; font-weight: 500; font-size: 13px;
-    background: var(--surface); position: sticky; left: 0; z-index: 1;
+    background: var(--surface); position: sticky; left: 0; z-index: 2;
     border-right: 1px solid var(--border); white-space: nowrap;
   }
   tbody tr:last-child td { border-bottom: none; }
+  
   .slot {
     width: 100%; height: 100%;
     display: flex; align-items: center; justify-content: center;
-    font-size: 11px; cursor: pointer; transition: background 0.1s; font-weight: 500;
-    user-select: none;
+    font-size: 12px; cursor: pointer; transition: background 0.1s; font-weight: 500;
+    user-select: none; position: relative;
   }
   .slot.free { color: transparent; }
   .slot.free:hover { background: var(--surface2); }
   .slot.selecting { background: var(--selecting-bg) !important; color: #2e7d32; border-top: 2px solid var(--selecting-border); border-bottom: 2px solid var(--selecting-border); }
   .slot.mine { background: var(--mine-bg); color: var(--mine-text); border-left: 3px solid var(--mine-border); }
   .slot.mine:hover { opacity: 0.8; }
-  .slot.others { background: var(--other-bg); color: var(--other-text); border-left: 3px solid var(--other-border); font-style: italic; cursor: default; }
+  .slot.others { background: var(--other-bg); color: var(--other-text); border-left: 3px solid var(--other-border); font-style: italic; }
 
   /* selection hint bar */
   .sel-bar {
@@ -186,13 +204,6 @@
   .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; width: 340px; max-width: 92vw; }
   .modal h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
   .modal .sub { font-size: 13px; color: var(--text2); margin-bottom: 16px; line-height: 1.6; }
-  .modal input[type=text] {
-    width: 100%; border: 1px solid var(--border); border-radius: var(--radius-sm);
-    padding: 8px 12px; font-size: 14px; font-family: inherit;
-    background: var(--surface2); color: var(--text); outline: none;
-    margin-bottom: 16px; transition: border-color 0.15s;
-  }
-  .modal input[type=text]:focus { border-color: var(--accent); background: var(--surface); }
   .modal-btns { display: flex; gap: 8px; justify-content: flex-end; }
   .btn {
     border: 1px solid var(--border); background: var(--surface);
@@ -210,15 +221,13 @@
     background: #fefce8; border: 1px solid #fde047; border-radius: var(--radius);
     padding: 14px 18px; margin-bottom: 18px; font-size: 13px; color: #713f12; line-height: 1.7;
   }
-  .setup-banner strong { font-weight: 600; }
-  .setup-banner code { background: #fef9c3; border: 1px solid #fde047; border-radius: 4px; padding: 1px 6px; font-family: monospace; font-size: 12px; }
-  .setup-banner a { color: #1d4ed8; }
   .setup-banner.hidden { display: none; }
 
   .date-nav-wrap { position: relative; }
 
-  @media (max-width: 600px) {
-    header { padding: 0 12px; }
+  @media (max-width: 720px) {
+    header { padding: 0 12px; height: auto; py: 8px; flex-direction: column; gap: 8px; align-items: flex-start; }
+    .header-right { width: 100%; justify-content: space-between; }
     .main { padding: 12px; }
     .legend { display: none; }
   }
@@ -233,20 +242,22 @@
   </div>
   <div class="header-right">
     <span class="status-dot" id="conn-dot" title="연결 상태"></span>
-    <div class="name-wrap">
-      <label for="user-name">이름</label>
-      <input type="text" id="user-name" placeholder="입력하세요" maxlength="8" autocomplete="off">
+    <div class="inputs-wrap">
+      <div class="name-wrap">
+        <label for="user-name">이름</label>
+        <input type="text" id="user-name" placeholder="입력하세요" maxlength="8" autocomplete="off">
+      </div>
+      <div class="note-wrap">
+        <label for="user-note">용도/메모</label>
+        <input type="text" id="user-note" placeholder="예: 팀 미팅 (선택)" maxlength="20" autocomplete="off">
+      </div>
     </div>
   </div>
 </header>
 
 <div class="main">
   <div class="setup-banner" id="setup-banner">
-    <strong>🔧 Firebase 설정 필요</strong> — 팀과 실시간 공유하려면 아래를 설정해 주세요.<br>
-    1. <a href="https://console.firebase.google.com/" target="_blank">Firebase Console</a>에서 프로젝트 생성 → Realtime Database 활성화 (테스트 모드)<br>
-    2. 프로젝트 설정 → 앱 추가 → 웹 앱 → <code>firebaseConfig</code> 복사<br>
-    3. 이 파일 하단의 <code>FIREBASE_CONFIG</code> 부분을 교체하면 완료!<br>
-    설정 전에는 <strong>내 브라우저 로컬</strong>에서만 저장됩니다.
+    <strong>🔧 Firebase 설정 필요</strong> — 파일 하단의 <code>FIREBASE_CONFIG</code> 부분을 교체하면 완료됩니다!
   </div>
 
   <div class="toolbar">
@@ -256,7 +267,6 @@
         <span class="date-label" id="date-label" onclick="toggleCal()"></span>
         <button onclick="changeDay(1)" title="다음 날">›</button>
       </div>
-      <!-- calendar popup -->
       <div class="cal-popup" id="cal-popup">
         <div class="cal-header">
           <button onclick="calChangeMonth(-1)">‹</button>
@@ -297,21 +307,20 @@
 
 <script type="module">
 // ─────────────────────────────────────────────
-// ⚙️  여기에 Firebase Config를 붙여넣으세요
+// ⚙️ Firebase 연동 설정 완료!
 // ─────────────────────────────────────────────
 const FIREBASE_CONFIG = {
   apiKey: "AIzaSyCZxsJresEUck96st1KyNK7DoJZY_h_fb8",
   authDomain: "meeting-room-b3f83.firebaseapp.com",
   databaseURL: "https://meeting-room-b3f83-default-rtdb.firebaseio.com",
   projectId: "meeting-room-b3f83",
-  storageBucket: "meeting-room-b3f83.firebasestorage.app",
-  messagingSenderId: "137423880500",
-  appId: "1:137423880500:web:301f7b3daff84187da6561"
+  storageBucket: "meeting-room-b3f83.appspot.com",
+  messagingSenderId: "1056586326162",
+  appId: "1:1056586326162:web:7c9e078be1595180f90e38"
 };
 // ─────────────────────────────────────────────
 
 const ROOMS = ['대회의실', '소회의실'];
-// 9:00 ~ 18:30 (30분 단위)
 const SLOTS = [];
 for (let h = 9; h < 19; h++) { SLOTS.push(`${h}:00`); SLOTS.push(`${h}:30`); }
 
@@ -319,12 +328,10 @@ let currentDate = new Date();
 let reservations = {};
 let db = null, dbRef = null, unsubscribe = null;
 
-// selection state
 let selRoom = null;
-let selSlots = []; // sorted list of slot strings being selected
+let selSlots = []; 
 let isDragging = false;
 
-// ── Firebase ──
 async function initFirebase() {
   if (!FIREBASE_CONFIG) { document.getElementById('conn-dot').classList.add('offline'); return; }
   try {
@@ -347,12 +354,10 @@ function subscribeToDate() {
   unsubscribe = window._fbOnValue(dbRef, snap => { reservations = snap.val() || {}; render(); });
 }
 
-// ── LocalStorage ──
 function lsKey() { return 'rooms2_' + dateKey(currentDate); }
 function lsLoad() { try { return JSON.parse(localStorage.getItem(lsKey()) || '{}'); } catch { return {}; } }
 function lsSave() { localStorage.setItem(lsKey(), JSON.stringify(reservations)); }
 
-// ── Date helpers ──
 const DAY_KR = ['일','월','화','수','목','금','토'];
 function fmtDate(d) { return `${d.getMonth()+1}월 ${d.getDate()}일 (${DAY_KR[d.getDay()]})`; }
 function isToday(d) { const t=new Date(); return d.getFullYear()===t.getFullYear()&&d.getMonth()===t.getMonth()&&d.getDate()===t.getDate(); }
@@ -363,12 +368,10 @@ function slotEndLabel(slot) {
   return m===30 ? `${h+1}:00` : `${h}:30`;
 }
 
-// ── Render ──
 function render() {
   document.getElementById('date-label').textContent = fmtDate(currentDate) + (isToday(currentDate) ? ' 오늘' : '') + ' ▾';
   const me = document.getElementById('user-name').value.trim();
 
-  // thead
   const head = document.getElementById('t-head');
   head.innerHTML = '';
   const hr = document.createElement('tr');
@@ -382,7 +385,6 @@ function render() {
   });
   head.appendChild(hr);
 
-  // tbody
   const body = document.getElementById('t-body');
   body.innerHTML = '';
   ROOMS.forEach(room => {
@@ -400,23 +402,23 @@ function render() {
       div.dataset.slot = slot;
 
       if (booking) {
+        // 커서 올렸을 때 메모를 보여주는 툴팁 기능 (HTML 기본 title 활용)
+        const tooltipText = `${booking.name}${booking.note ? ' [' + booking.note + ']' : ''}`;
+        div.title = tooltipText;
+
         if (me && booking.name === me) {
           div.classList.add('mine');
-          div.textContent = booking.note || '내 예약';
-          div.title = `${booking.name}${booking.note ? ' | '+booking.note : ''}`;
+          div.textContent = booking.name;
           div.onclick = () => openCancel(room, slot, booking);
         } else {
           div.classList.add('others');
           div.textContent = booking.name;
-          div.title = `${booking.name}${booking.note ? ' | '+booking.note : ''}`;
         }
       } else {
         div.classList.add('free');
-        // multi-select drag
         div.addEventListener('mousedown', e => startDrag(e, room, slot));
         div.addEventListener('mouseenter', () => extendDrag(room, slot));
         div.addEventListener('mouseup', endDrag);
-        // touch
         div.addEventListener('touchstart', e => { e.preventDefault(); startDrag(e, room, slot); }, {passive:false});
         div.addEventListener('touchmove', e => {
           e.preventDefault();
@@ -438,19 +440,19 @@ function render() {
     body.appendChild(tr);
   });
 
-  // selection bar
   const bar = document.getElementById('sel-bar');
   if (selRoom && selSlots.length > 0) {
     bar.classList.add('visible');
     const first = selSlots[0], last = selSlots[selSlots.length-1];
+    const currentNote = document.getElementById('user-note').value.trim();
+    const noteHint = currentNote ? ` · [${currentNote}]` : '';
     document.getElementById('sel-bar-text').textContent =
-      `${selRoom} · ${first} ~ ${slotEndLabel(last)} (${selSlots.length * 30}분)`;
+      `${selRoom} · ${first} ~ ${slotEndLabel(last)} (${selSlots.length * 30}분)${noteHint}`;
   } else {
     bar.classList.remove('visible');
   }
 }
 
-// ── Drag select ──
 function startDrag(e, room, slot) {
   if (e.type === 'mousedown' && e.button !== 0) return;
   isDragging = true;
@@ -464,7 +466,6 @@ function extendDrag(room, slot) {
   const i2 = SLOTS.indexOf(slot);
   const from = Math.min(i1,i2), to = Math.max(i1,i2);
   const candidate = SLOTS.slice(from, to+1);
-  // don't extend into booked slots
   const me = document.getElementById('user-name').value.trim();
   const blocked = candidate.some(s => {
     const b = reservations[slotKey(room, s)];
@@ -483,24 +484,23 @@ window.confirmSelection = () => {
   if (!selRoom || selSlots.length === 0) return;
   const first = selSlots[0], last = selSlots[selSlots.length-1];
   const room = selRoom, slots = [...selSlots];
+  const note = document.getElementById('user-note').value.trim();
+  
   const m = document.getElementById('modal');
   m.innerHTML = `
-    <h3>예약하기</h3>
-    <div class="sub">${room}<br>${fmtDate(currentDate)}<br>${first} ~ ${slotEndLabel(last)} (${slots.length * 30}분)</div>
-    <input type="text" id="m-note" placeholder="용도 입력 (선택, 예: 팀 미팅)" maxlength="20" autocomplete="off">
+    <h3>예약 확인</h3>
+    <div class="sub">${room}<br>${fmtDate(currentDate)}<br>${first} ~ ${slotEndLabel(last)} (${slots.length * 30}분)<br>${note ? '용도: ' + note : ''}</div>
     <div class="modal-btns">
       <button class="btn" onclick="closeModal()">취소</button>
-      <button class="btn primary" onclick="doBook()">예약</button>
+      <button class="btn primary" onclick="doBook()">확인</button>
     </div>`;
-  window._pendingBook = { room, slots };
+  window._pendingBook = { room, slots, note };
   document.getElementById('overlay').classList.add('open');
-  setTimeout(() => document.getElementById('m-note') && document.getElementById('m-note').focus(), 60);
 };
 
 window.doBook = async () => {
   const me = document.getElementById('user-name').value.trim();
-  const note = (document.getElementById('m-note').value || '').trim();
-  const { room, slots } = window._pendingBook;
+  const { room, slots, note } = window._pendingBook;
   closeModal();
   const entry = { name: me, note, ts: Date.now() };
   if (db) {
@@ -508,14 +508,15 @@ window.doBook = async () => {
       for (const slot of slots) {
         await window._fbSet(window._fbRef(db, `reservations/${dateKey(currentDate)}/${slotKey(room,slot)}`), entry);
       }
-      toast(`${slots.length * 30}분 예약 완료!`, 'ok');
+      toast(`예약 완료!`, 'ok');
     } catch(e) { toast('저장 실패.', 'err'); }
   } else {
     slots.forEach(slot => { reservations[slotKey(room,slot)] = entry; });
     lsSave(); render();
-    toast(`${slots.length * 30}분 예약 완료! (로컬 저장)`, 'ok');
+    toast(`예약 완료! (로컬 저장)`, 'ok');
   }
   selRoom = null; selSlots = [];
+  document.getElementById('user-note').value = ''; // 예약 완료 후 메모창 비우기
 };
 
 function openCancel(room, slot, booking) {
@@ -549,14 +550,12 @@ window.doCancel = async () => {
 window.closeModal = () => document.getElementById('overlay').classList.remove('open');
 window.handleOverlayClick = e => { if (e.target === document.getElementById('overlay')) closeModal(); };
 
-// ── Toast ──
 function toast(msg, type='') {
   const el = document.getElementById('toast');
   el.textContent = msg; el.className = 'toast ' + type + ' show';
   setTimeout(() => el.classList.remove('show'), 2500);
 }
 
-// ── Navigation ──
 async function setDate(d) {
   currentDate = d;
   selRoom = null; selSlots = [];
@@ -566,14 +565,13 @@ async function setDate(d) {
 window.changeDay = d => { const n = new Date(currentDate); n.setDate(n.getDate()+d); setDate(n); };
 window.goToday = () => setDate(new Date());
 
-// ── Calendar popup ──
 let calViewDate = new Date();
 window.toggleCal = () => {
   const p = document.getElementById('cal-popup');
   if (p.classList.contains('open')) { p.classList.remove('open'); return; }
   calViewDate = new Date(currentDate);
   renderCal();
-  p.classList.add('open');
+  p.add('open');
 };
 document.addEventListener('click', e => {
   const p = document.getElementById('cal-popup');
@@ -604,7 +602,6 @@ function renderCal() {
     const thisDay = new Date(y, mo, d);
     if (thisDay.toDateString() === today.toDateString()) el.classList.add('today');
     if (thisDay.toDateString() === currentDate.toDateString()) el.classList.add('selected');
-    if (mo !== calViewDate.getMonth()) el.classList.add('other-month');
     el.onclick = () => {
       setDate(new Date(y, mo, d));
       document.getElementById('cal-popup').classList.remove('open');
@@ -613,8 +610,8 @@ function renderCal() {
   }
 }
 
-// ── Init ──
 document.getElementById('user-name').addEventListener('input', render);
+document.getElementById('user-note').addEventListener('input', render);
 await initFirebase();
 if (!db) { reservations = lsLoad(); render(); }
 </script>
